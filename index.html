@@ -1,27 +1,597 @@
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Leslye Macedo | Executive Portfolio</title>
+<title>Leslye Macedo | Supply Chain & SAP ERP</title>
 
 <style>
 
-/* TODO O CSS AQUI */
+:root{
+--bg:#F8F6F3;
+--white:#FFFFFF;
+--navy:#2F4858;
+--green:#5B8A72;
+--gold:#C08A4D;
+--text:#475569;
+--border:#E5E7EB;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+overflow-x:hidden;
+}
+
+.container{
+width:min(1200px,92%);
+margin:auto;
+}
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+padding:18px;
+background:rgba(248,246,243,.92);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:center;
+gap:35px;
+z-index:999;
+border-bottom:1px solid rgba(0,0,0,.04);
+}
+
+.navbar a{
+text-decoration:none;
+color:var(--navy);
+font-weight:600;
+transition:.3s;
+}
+
+.navbar a:hover{
+color:var(--gold);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#F8F6F3 0%,
+#F3EFE8 40%,
+#E8F0EC 100%
+);
+}
+
+.hero h1{
+font-size:4.5rem;
+color:var(--navy);
+margin-bottom:15px;
+}
+
+.hero h2{
+color:var(--green);
+font-weight:500;
+margin-bottom:25px;
+}
+
+.hero p{
+max-width:750px;
+font-size:1.15rem;
+}
+
+.badge{
+display:inline-block;
+padding:12px 22px;
+background:white;
+border-radius:50px;
+border:1px solid var(--border);
+margin-bottom:25px;
+font-weight:600;
+}
+
+.cta{
+display:inline-block;
+margin-top:30px;
+padding:16px 32px;
+
+background:
+linear-gradient(
+135deg,
+var(--navy),
+var(--green)
+);
+
+border-radius:40px;
+color:white;
+text-decoration:none;
+
+transition:.3s;
+}
+
+.cta:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:2.8rem;
+color:var(--navy);
+}
+
+.section-title p{
+margin-top:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+border:1px solid var(--border);
+
+transition:.35s;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.04);
+}
+
+.card:hover{
+transform:translateY(-8px);
+
+box-shadow:
+0 20px 35px rgba(0,0,0,.08);
+
+border-color:var(--gold);
+}
+
+.card h3{
+margin-bottom:15px;
+color:var(--navy);
+}
+
+.timeline{
+max-width:900px;
+margin:auto;
+border-left:4px solid var(--green);
+padding-left:35px;
+}
+
+.timeline-item{
+margin-bottom:45px;
+position:relative;
+transition:.3s;
+}
+
+.timeline-item:hover{
+transform:translateX(10px);
+}
+
+.timeline-item::before{
+content:'';
+position:absolute;
+width:18px;
+height:18px;
+left:-46px;
+top:10px;
+background:var(--gold);
+border-radius:50%;
+}
+
+.year{
+color:var(--gold);
+font-weight:700;
+margin-bottom:10px;
+}
+
+.skill-list{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+}
+
+.skill{
+padding:12px 18px;
+background:#EAF3EE;
+border-radius:50px;
+font-weight:600;
+color:var(--green);
+
+transition:.3s;
+}
+
+.skill:hover{
+transform:translateY(-3px);
+}
+
+.stats{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+border:1px solid var(--border);
+
+transition:.3s;
+}
+
+.stat:hover{
+transform:scale(1.04);
+}
+
+.stat h3{
+font-size:2rem;
+color:var(--navy);
+}
+
+.quote{
+max-width:900px;
+margin:auto;
+text-align:center;
+font-size:1.8rem;
+color:var(--navy);
+}
+
+.footer{
+background:var(--navy);
+color:white;
+padding:60px;
+text-align:center;
+}
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.navbar{
+gap:15px;
+font-size:.85rem;
+}
+
+.hero h1{
+font-size:2.8rem;
+}
+
+.section-title h2{
+font-size:2rem;
+}
+
+}
 
 </style>
-
 </head>
 
 <body>
 
-<!-- TODO O HTML AQUI -->
+<nav class="navbar">
+<a href="#sobre">Sobre</a>
+<a href="#jornada">Jornada</a>
+<a href="#formacao">Formação</a>
+<a href="#sap">SAP ERP</a>
+<a href="#competencias">Competências</a>
+</nav>
+
+<section class="hero" id="sobre">
+
+<div class="container fade">
+
+<div class="badge">
+SUPPLY CHAIN • SAP ERP • PROCESS GOVERNANCE
+</div>
+
+<h1>Leslye Macedo</h1>
+
+<h2>
+Supply Chain | Governança de Processos | Excelência Operacional
+</h2>
+
+<p>
+Profissional com trajetória desenvolvida em multinacionais globais,
+atuando em Supply Chain, Planejamento de Materiais, Governança de Processos,
+Inventários, Auditorias e Compliance. Minha atuação combina conhecimento
+técnico, visão estratégica e melhoria contínua para impulsionar resultados
+sustentáveis através de pessoas, processos e tecnologia.
+</p>
+
+<a href="#jornada" class="cta">
+Conheça minha trajetória
+</a>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Destaques</h2>
+<p>Áreas que definem minha atuação profissional.</p>
+</div>
+
+<div class="grid">
+
+<div class="card fade">
+<h3>SAP ERP</h3>
+<p>Gestão de inventários, compliance, processos logísticos, auditorias e governança de dados.</p>
+</div>
+
+<div class="card fade">
+<h3>UNISINOS</h3>
+<p>MBA em Gestão de Projetos fortalecendo visão estratégica e liderança.</p>
+</div>
+
+<div class="card fade">
+<h3>Multinacionais</h3>
+<p>Experiência construída em John Deere e Fraport Brasil.</p>
+</div>
+
+<div class="card fade">
+<h3>Melhoria Contínua</h3>
+<p>Lean Manufacturing, Kaizen e 5S aplicados à excelência operacional.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="jornada">
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Evolução Profissional</h2>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item fade">
+<div class="year">2019 - 2021</div>
+<h3>Fraport Brasil</h3>
+<p>Início da carreira em Suprimentos e Operações Logísticas.</p>
+</div>
+
+<div class="timeline-item fade">
+<div class="year">2021 - 2022</div>
+<h3>John Deere - Compras</h3>
+<p>Negociação, sourcing e governança do ciclo de compras.</p>
+</div>
+
+<div class="timeline-item fade">
+<div class="year">2022 - 2024</div>
+<h3>Materials Analyst PL</h3>
+<p>Planejamento de materiais, SAP ERP e otimização logística.</p>
+</div>
+
+<div class="timeline-item fade">
+<div class="year">2024 - Atual</div>
+<h3>Inventory Control Analyst</h3>
+<p>Governança de estoques, auditorias, compliance e liderança operacional.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="formacao">
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Formação Acadêmica</h2>
+</div>
+
+<div class="grid">
+
+<div class="card fade">
+<h3>MBA em Gestão de Projetos</h3>
+<p>Universidade do Vale do Rio dos Sinos - UNISINOS</p>
+</div>
+
+<div class="card fade">
+<h3>Tecnólogo em Logística</h3>
+<p>UniRitter</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sap">
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Especialização SAP ERP</h2>
+</div>
+
+<div class="grid">
+
+<div class="card fade"><h3>Inventários</h3></div>
+<div class="card fade"><h3>Auditorias</h3></div>
+<div class="card fade"><h3>Compliance</h3></div>
+<div class="card fade"><h3>Dados Mestres</h3></div>
+<div class="card fade"><h3>Processos Logísticos</h3></div>
+<div class="card fade"><h3>Governança</h3></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="competencias">
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Excelência Operacional</h2>
+</div>
+
+<div class="skill-list fade">
+
+<div class="skill">Lean Manufacturing</div>
+<div class="skill">Kaizen</div>
+<div class="skill">5S</div>
+<div class="skill">Supply Chain</div>
+<div class="skill">Compliance</div>
+<div class="skill">Governança</div>
+<div class="skill">Auditorias</div>
+<div class="skill">Melhoria Contínua</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title fade">
+<h2>Diferenciais</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat fade">
+<h3>5+</h3>
+<p>Anos em multinacionais</p>
+</div>
+
+<div class="stat fade">
+<h3>SAP</h3>
+<p>Experiência prática e governança</p>
+</div>
+
+<div class="stat fade">
+<h3>Lean</h3>
+<p>Excelência Operacional</p>
+</div>
+
+<div class="stat fade">
+<h3>MBA</h3>
+<p>Desenvolvimento contínuo</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="quote fade">
+
+"Construo resultados através da integração entre pessoas,
+processos e tecnologia, transformando desafios operacionais
+em oportunidades de crescimento sustentável."
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<h2>Leslye Macedo</h2>
+
+<p>
+Supply Chain • SAP ERP • Governança de Processos • Melhoria Contínua
+</p>
+
+</footer>
 
 <script>
 
-/* TODO O JAVASCRIPT AQUI */
+const observer = new IntersectionObserver(
+
+(entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+},
+
+{
+threshold:0.15
+}
+
+);
+
+document.querySelectorAll('.fade')
+.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
 
 </script>
 
